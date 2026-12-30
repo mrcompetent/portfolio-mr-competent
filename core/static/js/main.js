@@ -1,111 +1,182 @@
 document.addEventListener('DOMContentLoaded', () => {
-    // Scroll reveal animation
-    const reveals = document.querySelectorAll('.skills-section, .projects-section, .contact-section, .project-card, .reveal');
+    // 1. Theme Toggle (Warm Milk Light default <-> Dark)
+    const themeToggle = document.getElementById('theme-toggle');
+    const rootEl = document.documentElement;
 
-    const revealOnScroll = () => {
-        const windowHeight = window.innerHeight;
-        const elementVisible = 150;
-
-        reveals.forEach((reveal) => {
-            const elementTop = reveal.getBoundingClientRect().top;
-            if (elementTop < windowHeight - elementVisible) {
-                reveal.classList.add('active');
-            }
-        });
-    };
-
-    // Add initial reveal class to appropriate elements
-    reveals.forEach(r => r.classList.add('reveal'));
-
-    window.addEventListener('scroll', revealOnScroll);
-    revealOnScroll(); // Trigger once on load
-
-    // Smooth scroll for anchor links
-    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-        anchor.addEventListener('click', function (e) {
-            e.preventDefault();
-            document.querySelector(this.getAttribute('href')).scrollIntoView({
-                behavior: 'smooth'
-            });
-        });
-    });
-    
-    // Navbar background behavior on scroll
-    const navbar = document.querySelector('.navbar');
-    window.addEventListener('scroll', () => {
-        if (window.scrollY > 50) {
-            navbar.style.boxShadow = '0 10px 30px -10px rgba(0,0,0,0.5)';
-            navbar.style.padding = '1rem 0';
-        } else {
-            navbar.style.boxShadow = 'none';
-            navbar.style.padding = '1.5rem 0';
-        }
-    });
-
-    // Contact form toggle and submit
-    const sayHelloBtn = document.getElementById('say-hello-btn');
-    const contactForm = document.getElementById('contact-form');
-    const formStatus = document.getElementById('form-status');
-
-    if (sayHelloBtn && contactForm) {
-        sayHelloBtn.addEventListener('click', () => {
-            sayHelloBtn.classList.add('hidden');
-            contactForm.classList.remove('hidden');
-            contactForm.style.position = 'relative'; // Reset position when shown
-        });
-
-        contactForm.addEventListener('submit', async (e) => {
-            e.preventDefault();
-            
-            const submitBtn = contactForm.querySelector('button[type="submit"]');
-            submitBtn.textContent = 'Sending...';
-            submitBtn.disabled = true;
-
-            const formData = {
-                name: document.getElementById('name').value,
-                email: document.getElementById('email').value,
-                message: document.getElementById('message').value
-            };
-
-            const csrfToken = document.querySelector('[name=csrfmiddlewaretoken]').value;
-
+    if (themeToggle) {
+        themeToggle.addEventListener('click', () => {
+            const current = rootEl.getAttribute('data-theme') || 'light';
+            const next = current === 'dark' ? 'light' : 'dark';
+            rootEl.setAttribute('data-theme', next);
             try {
-                const response = await fetch('/contact/', {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/json',
-                        'X-CSRFToken': csrfToken
-                    },
-                    body: JSON.stringify(formData)
-                });
-
-                const result = await response.json();
-
-                if (response.ok && result.status === 'success') {
-                    formStatus.textContent = result.message;
-                    formStatus.className = 'success';
-                    contactForm.reset();
-                    
-                    // Reset to button view after 4 seconds
-                    setTimeout(() => {
-                        contactForm.classList.add('hidden');
-                        contactForm.style.position = 'absolute';
-                        sayHelloBtn.classList.remove('hidden');
-                        formStatus.className = 'hidden';
-                    }, 4000);
-                } else {
-                    throw new Error(result.message || 'Something went wrong');
-                }
-            } catch (error) {
-                formStatus.textContent = error.message;
-                formStatus.className = 'error';
-            } finally {
-                submitBtn.textContent = 'Send Message';
-                submitBtn.disabled = false;
-                formStatus.classList.remove('hidden');
-            }
+                localStorage.setItem('portfolio-theme', next);
+            } catch (e) {}
         });
     }
 
-    console.log("Portfolio loaded with dynamic tech interactions.");
+    // 2. Mobile Navbar Menu
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const navLinks = document.getElementById('nav-links');
+    if (mobileMenuBtn && navLinks) {
+        mobileMenuBtn.addEventListener('click', () => {
+            const isOpen = navLinks.classList.toggle('open');
+            mobileMenuBtn.setAttribute('aria-expanded', String(isOpen));
+        });
+        navLinks.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('open');
+                mobileMenuBtn.setAttribute('aria-expanded', 'false');
+            });
+        });
+    }
+
+    // 3. Scroll reveal animation
+    const reveals = document.querySelectorAll('.reveal');
+    const revealOnScroll = () => {
+        const windowHeight = window.innerHeight;
+        reveals.forEach((el) => {
+            const elementTop = el.getBoundingClientRect().top;
+            if (elementTop < windowHeight - 80) {
+                el.classList.add('active');
+            }
+        });
+    };
+    window.addEventListener('scroll', revealOnScroll, { passive: true });
+    revealOnScroll();
+
+    // 4. Smooth scroll for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+            const target = document.querySelector(this.getAttribute('href'));
+            if (target) {
+                e.preventDefault();
+                target.scrollIntoView({ behavior: 'smooth' });
+            }
+        });
+    });
+
+    // 5. Category Filters
+    const filterButtons = document.querySelectorAll('.filter-pill');
+    const projectCards = document.querySelectorAll('.project-card');
+    filterButtons.forEach(btn => {
+        btn.addEventListener('click', () => {
+            filterButtons.forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            const filter = btn.dataset.filter;
+            projectCards.forEach(card => {
+                const show = filter === 'all' || card.dataset.category === filter;
+                card.classList.toggle('hidden', !show);
+                if (show) card.classList.add('active');
+            });
+        });
+    });
+
+    // 6. Project Media Stage (Screenshot <-> Video Clip & Website <-> Mobile App)
+    const updateStage = (stage) => {
+        const platform = stage.dataset.platform || 'web';
+        const mode = stage.dataset.mode || 'image';
+
+        const imgUrl = platform === 'app' && stage.dataset.appImg
+            ? stage.dataset.appImg
+            : stage.dataset.webImg;
+        const mp4Url = platform === 'app' && stage.dataset.appMp4
+            ? stage.dataset.appMp4
+            : stage.dataset.webMp4;
+        const rawVidUrl = platform === 'app' && stage.dataset.appVid
+            ? stage.dataset.appVid
+            : stage.dataset.webVid;
+
+        const imgEl = stage.querySelector('.stage-img');
+        const vidEl = stage.querySelector('.stage-video');
+
+        imgEl.src = imgUrl;
+
+        if (mode === 'video') {
+            imgEl.classList.add('hidden');
+            vidEl.classList.remove('hidden');
+            vidEl.poster = imgUrl;
+            const sources = vidEl.querySelectorAll('source');
+            if (sources[0]) sources[0].src = mp4Url;
+            if (sources[1]) sources[1].src = rawVidUrl;
+            vidEl.load();
+            vidEl.play().catch(() => {});
+        } else {
+            vidEl.pause();
+            vidEl.classList.add('hidden');
+            imgEl.classList.remove('hidden');
+        }
+    };
+
+    document.querySelectorAll('.media-stage').forEach(stage => {
+        stage.querySelectorAll('.mode-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                stage.querySelectorAll('.mode-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                stage.dataset.mode = btn.dataset.mode;
+                updateStage(stage);
+            });
+        });
+
+        stage.querySelectorAll('.platform-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                stage.querySelectorAll('.platform-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                stage.dataset.platform = btn.dataset.platform;
+                updateStage(stage);
+            });
+        });
+
+        const expandBtn = stage.querySelector('.expand-btn');
+        if (expandBtn) {
+            expandBtn.addEventListener('click', () => openModalFromStage(stage));
+        }
+    });
+
+    // 7. Lightbox Modal
+    const modal = document.getElementById('media-modal');
+    const modalBody = document.getElementById('modal-body');
+    const modalTitle = document.getElementById('modal-title');
+    const modalKicker = document.getElementById('modal-kicker');
+    const modalClose = document.getElementById('modal-close');
+    const modalBackdrop = document.getElementById('modal-backdrop');
+
+    const openModalFromStage = (stage) => {
+        if (!modal || !modalBody) return;
+        const platform = stage.dataset.platform || 'web';
+        const mode = stage.dataset.mode || 'image';
+        const imgUrl = platform === 'app' && stage.dataset.appImg ? stage.dataset.appImg : stage.dataset.webImg;
+        const mp4Url = platform === 'app' && stage.dataset.appMp4 ? stage.dataset.appMp4 : stage.dataset.webMp4;
+        const rawVidUrl = platform === 'app' && stage.dataset.appVid ? stage.dataset.appVid : stage.dataset.webVid;
+
+        modalTitle.textContent = stage.dataset.title || 'Project Preview';
+        modalKicker.textContent = `${stage.dataset.kicker || 'Showcase'} • ${platform === 'app' ? 'Mobile App' : 'Web Platform'}`;
+
+        if (mode === 'video') {
+            modalBody.innerHTML = `
+                <video controls autoplay loop playsinline poster="${imgUrl}">
+                    <source src="${mp4Url}" type="video/mp4">
+                    <source src="${rawVidUrl}">
+                </video>
+            `;
+        } else {
+            modalBody.innerHTML = `<img src="${imgUrl}" alt="${modalTitle.textContent}">`;
+        }
+        modal.classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
+    };
+
+    const closeModal = () => {
+        if (!modal) return;
+        modal.classList.add('hidden');
+        modalBody.innerHTML = '';
+        document.body.style.overflow = '';
+    };
+
+    if (modalClose) modalClose.addEventListener('click', closeModal);
+    if (modalBackdrop) modalBackdrop.addEventListener('click', closeModal);
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && modal && !modal.classList.contains('hidden')) {
+            closeModal();
+        }
+    });
 });

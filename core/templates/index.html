@@ -5,130 +5,251 @@
 <!-- Hero Section -->
 <section id="hero" class="hero">
     <div class="hero-content">
-        <p class="greeting">Hi, I am a</p>
-        <h1 class="glitch-text" data-text="Software Engineer">Software Engineer</h1>
-        <p class="hero-subtitle">I build things for the web. Specialized in building beautifully designed, scalable, and secure digital experiences.</p>
+        <div class="hero-badge">
+            <span class="status-dot"></span>
+            <span>Available for Select Projects &amp; Full-Time Roles</span>
+        </div>
+        <h1 class="hero-title">
+            Engineering digital products that feel <span class="accent-text">effortless</span>.
+        </h1>
+        <p class="hero-subtitle">
+            I'm <strong>Marvelous Johnson (Mr Competent)</strong> — a full-stack &amp; mobile software engineer building production web platforms, real-time marketplaces, and Flutter mobile apps with Django, Python, and modern UI systems.
+        </p>
         <div class="hero-cta">
-            <a href="#projects" class="btn-outline">View My Work</a>
+            <a href="#projects" class="btn-primary large">Explore My Work ({{ projects|length }})</a>
+            <a href="#contact" class="btn-outline large">Start a Project</a>
+        </div>
+        <div class="hero-metrics">
+            <div class="metric-item">
+                <strong>8+</strong>
+                <span>Shipped Platforms</span>
+            </div>
+            <div class="metric-item">
+                <strong>Web + iOS</strong>
+                <span>Full-Stack Delivery</span>
+            </div>
+            <div class="metric-item">
+                <strong>Django &amp; Flutter</strong>
+                <span>Core Ecosystem</span>
+            </div>
         </div>
     </div>
+
     <div class="hero-graphics">
-        <div class="floating-code">
-            <pre><code>
-const engineer = {
-  stack: ["Django", "React", "Python", "TS"],
-  passion: "Building beautiful interfaces",
-  status: "Available for hire"
-};
-            </code></pre>
+        <div class="studio-card">
+            <div class="studio-card-top">
+                <div class="window-dots">
+                    <span></span><span></span><span></span>
+                </div>
+                <span class="studio-file">engineer.profile.ts</span>
+            </div>
+            <pre><code><span class="tok-kw">const</span> <span class="tok-var">engineer</span> = {
+  <span class="tok-key">name</span>: <span class="tok-str">"Marvelous Johnson"</span>,
+  <span class="tok-key">alias</span>: <span class="tok-str">"Mr Competent"</span>,
+  <span class="tok-key">stack</span>: [<span class="tok-str">"Django"</span>, <span class="tok-str">"Flutter"</span>, <span class="tok-str">"React"</span>, <span class="tok-str">"Postgres"</span>],
+  <span class="tok-key">builds</span>: [
+    <span class="tok-str">"Multi-Sided Marketplaces"</span>,
+    <span class="tok-str">"Booking &amp; Wallet Platforms"</span>,
+    <span class="tok-str">"iOS / Android Mobile Apps"</span>
+  ],
+  <span class="tok-key">status</span>: <span class="tok-str">"Ready to build"</span>
+};</code></pre>
+            <div class="studio-card-footer">
+                <span class="pill">Cloudinary Powered Media</span>
+                <span class="pill pill-accent">100% Live Captures</span>
+            </div>
         </div>
     </div>
 </section>
 
 <!-- About Section -->
 <section id="about" class="about-section reveal">
-    <h2 class="section-title"><span class="title-number">00.</span> About Me</h2>
-    <div class="about-content glass">
-        <p>Hello! I'm Marvelous Johnson (aka Mr Competent), a passionate software engineer who enjoys creating things that live on the internet. Whether that be websites, applications, or anything in between. My goal is to always build products that provide pixel perfect, performant experiences.</p>
-        <p>Fast forward to today, and my main focus is rapidly building accessible, inclusive products and sophisticated digital experience systems using Django and React.</p>
+    <div class="section-header">
+        <span class="title-number">00.</span>
+        <h2 class="section-title">About Me</h2>
+    </div>
+    <div class="about-grid">
+        <div class="about-content surface-card">
+            <p>
+                Hello! I'm Marvelous Johnson (aka <strong>Mr Competent</strong>), a software engineer focused on turning complex business ideas into clean, reliable, and scalable products. From multi-sided artisan marketplaces and hospitality engines to logistics portals and food pre-order systems, I design and ship the full stack.
+            </p>
+            <p>
+                My workflow combines strong backend architecture in <strong>Django &amp; Python</strong>, real-time capabilities with <strong>WebSockets</strong>, cross-platform mobile apps in <strong>Flutter</strong>, and crisp responsive web interfaces.
+            </p>
+        </div>
+        <div class="about-pillars">
+            <div class="pillar-card surface-card">
+                <span class="pillar-label">Architecture</span>
+                <h4>End-to-End Ownership</h4>
+                <p>Database modeling, REST APIs, payment splits, and admin operations built together cleanly.</p>
+            </div>
+            <div class="pillar-card surface-card">
+                <span class="pillar-label">Craft</span>
+                <h4>Product-First Design</h4>
+                <p>Interfaces tailored to real businesses—hospitality, food, home services, logistics, and corporate.</p>
+            </div>
+        </div>
     </div>
 </section>
 
 <!-- Skills Section -->
-<section id="skills" class="skills-section">
-    <h2 class="section-title"><span class="title-number">01.</span> My Arsenal</h2>
+<section id="skills" class="skills-section reveal">
+    <div class="section-header">
+        <span class="title-number">01.</span>
+        <h2 class="section-title">Core Capabilities</h2>
+    </div>
     <div class="skills-grid">
-        <div class="skill-card glass">
+        <div class="skill-card surface-card">
             <div class="skill-icon">🐍</div>
-            <h3>Backend Django</h3>
-            <p>Python, Django, FastAPI, PostgreSQL, Redis</p>
+            <h3>Backend &amp; APIs</h3>
+            <p>Python, Django, DRF, Channels (WebSockets), PostgreSQL, Redis, Paystack &amp; Wallet Ledgers.</p>
         </div>
-        <div class="skill-card glass">
-            <div class="skill-icon">⚡</div>
-            <h3>Frontend Native</h3>
-            <p>JavaScript, React, Vue, HTML/CSS, Tailwind</p>
+        <div class="skill-card surface-card">
+            <div class="skill-icon">📱</div>
+            <h3>Mobile &amp; Frontend</h3>
+            <p>Flutter (iOS &amp; Android), Riverpod, JavaScript, React, Tailwind, Modern Responsive UI.</p>
         </div>
-        <div class="skill-card glass">
-            <div class="skill-icon">🚀</div>
-            <h3>DevOps / Cloud</h3>
-            <p>Docker, AWS, CI/CD, Nginx, Linux</p>
+        <div class="skill-card surface-card">
+            <div class="skill-icon">☁️</div>
+            <h3>Cloud &amp; Delivery</h3>
+            <p>Cloudinary Media Pipelines, Firebase Push &amp; Auth, Docker, Vercel, Nginx, Linux.</p>
         </div>
     </div>
 </section>
 
 <!-- Projects Section -->
 <section id="projects" class="projects-section">
-    <h2 class="section-title"><span class="title-number">02.</span> Featured Work</h2>
+    <div class="projects-header reveal">
+        <div>
+            <div class="section-header" style="margin-bottom: 10px;">
+                <span class="title-number">02.</span>
+                <h2 class="section-title">Selected Work</h2>
+            </div>
+            <p class="section-subtitle">
+                Real screenshots and interactive walk-through clips recorded directly from each live server and mobile build.
+            </p>
+        </div>
+
+        <div class="project-filters" id="project-filters">
+            <button type="button" class="filter-pill active" data-filter="all">All Work ({{ projects|length }})</button>
+            <button type="button" class="filter-pill" data-filter="fullstack">Web &amp; Mobile</button>
+            <button type="button" class="filter-pill" data-filter="commerce">Commerce &amp; Hospitality</button>
+            <button type="button" class="filter-pill" data-filter="corporate">Corporate &amp; Logistics</button>
+        </div>
+    </div>
+
     <div class="project-list">
-        
-        <div class="project-card glass reveal">
-            <div class="project-content">
-                <p class="project-overline">Featured Project</p>
-                <h3 class="project-title"><a href="https://bejaskihandyman.com/" target="_blank" style="color: inherit; text-decoration: none;">Bejaski Handyman</a></h3>
-                <div class="project-description">
-                    <p>A comprehensive home and office service booking platform featuring transparent pricing, rapid scheduling, and technician vetting. Designed for seamless user account management and service exploration.</p>
-                </div>
-                <ul class="project-tech">
-                    <li>Django</li><li>Python</li><li>PostgreSQL</li>
-                </ul>
-            </div>
-            <div class="project-image">
-                <a href="https://bejaskihandyman.com/" target="_blank" style="display: block; width: 100%; height: 100%;">
-                    <div class="image-placeholder">
-                        <img src="https://res.cloudinary.com/dafytulc6/image/upload/v1775523658/Screenshot_2026-04-06_at_5.35.29_PM_ttw4wt.png" alt="Bejaski Handyman Platform" style="width: 100%; height: 100%; object-fit: cover; opacity: 0.85; transition: all 0.3s ease;">
+        {% for project in projects %}
+        <article class="project-card surface-card reveal" data-category="{{ project.category }}" data-slug="{{ project.slug }}">
+            <div class="project-media-col">
+                <div class="media-stage"
+                     data-web-img="{{ project.image_url }}"
+                     data-web-mp4="{{ project.video_mp4 }}"
+                     data-web-vid="{{ project.video_url }}"
+                     {% if project.app_media %}
+                     data-app-img="{{ project.app_media.image_url }}"
+                     data-app-mp4="{{ project.app_media.video_mp4 }}"
+                     data-app-vid="{{ project.app_media.video_url }}"
+                     {% endif %}
+                     data-platform="web"
+                     data-mode="image"
+                     data-title="{{ project.title }}"
+                     data-kicker="{{ project.overline }}">
+
+                    <div class="media-frame">
+                        <img class="stage-img" src="{{ project.image_url }}" alt="{{ project.title }} preview" loading="lazy">
+                        <video class="stage-video hidden" muted loop playsinline preload="none" poster="{{ project.image_url }}">
+                            <source src="{{ project.video_mp4 }}" type="video/mp4">
+                            <source src="{{ project.video_url }}">
+                        </video>
                     </div>
-                </a>
-            </div>
-        </div>
 
-        <div class="project-card reverse glass reveal">
-            <div class="project-content">
-                <p class="project-overline">Featured Project</p>
-                <h3 class="project-title">Real-time Analytics Dashboard</h3>
-                <div class="project-description">
-                    <p>Financial tech dashboard combining WebSockets for real-time stock ticking and complex data visualization.</p>
+                    <div class="media-controls-bar">
+                        <div class="control-group">
+                            <button type="button" class="media-chip mode-btn active" data-mode="image">Screenshot</button>
+                            <button type="button" class="media-chip mode-btn" data-mode="video">▶ Play Clip</button>
+                        </div>
+
+                        {% if project.app_media %}
+                        <div class="control-group">
+                            <button type="button" class="media-chip platform-btn active" data-platform="web">Website</button>
+                            <button type="button" class="media-chip platform-btn" data-platform="app">📱 {{ project.app_media.label }}</button>
+                        </div>
+                        {% endif %}
+
+                        <button type="button" class="media-chip expand-btn" title="Expand preview">⤢ Expand</button>
+                    </div>
                 </div>
-                <ul class="project-tech">
-                    <li>Python</li><li>WebSockets</li><li>D3.js</li>
-                </ul>
             </div>
-            <div class="project-image">
-                <div class="image-placeholder bg-gradient-2"></div>
-            </div>
-        </div>
 
+            <div class="project-info-col">
+                <div class="project-meta-row">
+                    <span class="project-overline">{{ project.overline }}</span>
+                    <span class="project-year">{{ project.year }}</span>
+                </div>
+
+                <h3 class="project-title">
+                    {% if project.live_url %}
+                        <a href="{{ project.live_url }}" target="_blank" rel="noopener">{{ project.title }} <span aria-hidden="true">↗</span></a>
+                    {% else %}
+                        {{ project.title }}
+                    {% endif %}
+                </h3>
+
+                <p class="project-summary">{{ project.summary }}</p>
+
+                <div class="project-highlights">
+                    {% for item in project.highlights %}
+                        <span class="highlight-badge">✓ {{ item }}</span>
+                    {% endfor %}
+                </div>
+
+                <ul class="project-tech">
+                    {% for tech in project.tech %}
+                        <li>{{ tech }}</li>
+                    {% endfor %}
+                </ul>
+
+                {% if project.live_url %}
+                <div class="project-actions">
+                    <a href="{{ project.live_url }}" target="_blank" rel="noopener" class="btn-outline btn-sm">Visit Live Site ↗</a>
+                </div>
+                {% endif %}
+            </div>
+        </article>
+        {% endfor %}
     </div>
 </section>
 
 <!-- Contact Section -->
-<section id="contact" class="contact-section">
-    <h2 class="section-title"><span class="title-number">03.</span> What's Next?</h2>
-    <h3 class="contact-heading">Get In Touch</h3>
-    <p class="contact-text">I'm actively open to exploring new opportunities and potential collaborations! My inbox is always open, so whether you have a project idea, a question, or just want to say hi, I'll try my best to get back to you!</p>
-    
+<section id="contact" class="contact-section reveal">
+    <div class="section-header" style="justify-content: center;">
+        <span class="title-number">03.</span>
+        <h2 class="section-title">What's Next?</h2>
+    </div>
+    <h3 class="contact-heading">Let's Build Something Solid</h3>
+    <p class="contact-text">
+        I'm open to new software engineering opportunities, freelance product builds, and technical collaborations. Drop a note and I'll get back to you promptly.
+    </p>
+
     <div id="contact-wrapper">
-        <button id="say-hello-btn" class="btn-primary large">Say Hello</button>
-        
-        <form id="contact-form" class="glass hidden" method="POST">
-            {% csrf_token %}
-            <div class="form-group">
-                <label for="name">Name</label>
-                <input type="text" id="name" name="name" required placeholder="Your Name">
-            </div>
-            <div class="form-group">
-                <label for="email">Email</label>
-                <input type="email" id="email" name="email" required placeholder="your.email@example.com">
-            </div>
-            <div class="form-group">
-                <label for="message">Message</label>
-                <textarea id="message" name="message" required rows="5" placeholder="Hey there!"></textarea>
-            </div>
-            <button type="submit" class="btn-outline submit-btn">Send Message</button>
-            <p class="fallback-contact">
-                Having trouble with the form? You can reach out more directly by sending a message manually to <a href="mailto:hello@example.com">hello@example.com</a>.
-            </p>
-            <div id="form-status" class="hidden"></div>
-        </form>
+        <div class="contact-direct-grid">
+            <a href="tel:+2347069737190" class="contact-chip surface-card">
+                <span class="contact-chip-label">📞 Call Me</span>
+                <strong>+234 706 973 7190</strong>
+                <span class="contact-chip-hint">Open dialer &rarr;</span>
+            </a>
+            <a href="mailto:jmarvelous437@gmail.com" class="contact-chip surface-card">
+                <span class="contact-chip-label">✉️ Email</span>
+                <strong>jmarvelous437@gmail.com</strong>
+                <span class="contact-chip-hint">Send an email &rarr;</span>
+            </a>
+            <a href="https://wa.me/2347069737190" target="_blank" rel="noopener" class="contact-chip contact-chip-whatsapp surface-card">
+                <span class="contact-chip-label">💬 WhatsApp</span>
+                <strong>Chat on WhatsApp</strong>
+                <span class="contact-chip-hint">wa.me/2347069737190 &rarr;</span>
+            </a>
+        </div>
     </div>
 </section>
 {% endblock %}
