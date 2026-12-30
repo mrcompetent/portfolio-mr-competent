@@ -14,7 +14,16 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // 2. Mobile Navbar Menu
+    // 2. Sticky/fixed navbar scroll state & Mobile Hamburger Menu
+    const navbar = document.getElementById('navbar');
+    const syncNavbarScroll = () => {
+        if (navbar) {
+            navbar.classList.toggle('scrolled', window.scrollY > 20);
+        }
+    };
+    window.addEventListener('scroll', syncNavbarScroll, { passive: true });
+    syncNavbarScroll();
+
     const mobileMenuBtn = document.getElementById('mobile-menu-btn');
     const navLinks = document.getElementById('nav-links');
     if (mobileMenuBtn && navLinks) {

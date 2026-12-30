@@ -41,11 +41,11 @@
     <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 
     <!-- Custom CSS -->
-    <link rel="stylesheet" href="{% static 'css/style.css' %}?v=3">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}?v=4">
 </head>
 <body>
     <!-- Navbar -->
-    <nav class="navbar">
+    <nav class="navbar" id="navbar">
         <div class="nav-content">
             <a href="/" class="logo">
                 <span class="logo-mark">&lt;MrCompetent/&gt;</span>
@@ -56,13 +56,14 @@
                     <a href="#about">About</a>
                     <a href="#skills">Skills</a>
                     <a href="#projects">Work</a>
+                    <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Toggle dark mode" title="Switch theme">
+                        <span class="theme-icon theme-icon-moon" aria-hidden="true">🌙</span>
+                        <span class="theme-icon theme-icon-sun" aria-hidden="true">☀️</span>
+                        <span class="theme-label-dark">Dark Mode</span>
+                        <span class="theme-label-light">Light Mode</span>
+                    </button>
                     <a href="#contact" class="btn-primary btn-nav">Contact Me</a>
                 </div>
-
-                <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Toggle dark mode" title="Switch theme">
-                    <span class="theme-icon theme-icon-moon" aria-hidden="true">🌙</span>
-                    <span class="theme-icon theme-icon-sun" aria-hidden="true">☀️</span>
-                </button>
 
                 <button type="button" id="mobile-menu-btn" class="mobile-menu-btn" aria-label="Open menu" aria-expanded="false">
                     <span></span>
